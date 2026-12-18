@@ -1,0 +1,11 @@
+{
+  "name": "hindi-english-translator",
+  "version": "1.0.0",
+  "description": "HindiTranslate AI - Modern Hindi to English AI Translator powered by Node.js and OpenAI",
+  "scripts": {
+    "install:backend": "npm install --prefix backend",
+    "dev": "npm run dev --prefix backend",
+    "start": "npm start --prefix backend"
+  },
+  "license": "MIT"
+}

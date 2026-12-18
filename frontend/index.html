@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HindiTranslate AI — Translate Hindi into Natural English</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#translator-section" class="brand" aria-label="HindiTranslate AI Home">
+          <img src="./assets/logo.svg" alt="" class="brand-logo" width="36" height="36" />
+          <div class="brand-text">
+            <span class="brand-name">HindiTranslate AI</span>
+            <span class="brand-subtitle">Translate Hindi into natural English.</span>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="#translator-section" class="nav-link active">Translator</a>
+          <a href="#history-section" class="nav-link">History</a>
+
+          <div
+            id="apiStatusBadge"
+            class="status-badge status-checking"
+            role="status"
+            aria-live="polite"
+            title="Backend API connection status"
+          >
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="apiStatusText">Checking API...</span>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="icon-btn"
+            aria-label="Toggle dark or light theme"
+            title="Toggle theme"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main container">
+      <!-- Error Alert Banner -->
+      <div id="errorBanner" class="error-banner hidden" role="alert">
+        <div class="error-content">
+          <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="errorMessage"></span>
+        </div>
+        <button id="dismissErrorBtn" type="button" class="icon-btn-sm" aria-label="Dismiss error">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Translation Workspace -->
+      <section id="translator-section" class="translator-section" aria-label="Translation workspace">
+        <div class="panels-grid">
+          <!-- Left Panel: Source Text -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="lang-select-wrap">
+                <label for="sourceLanguageSelect" class="sr-only">Source Language</label>
+                <select id="sourceLanguageSelect" class="lang-select" aria-label="Source language">
+                  <option value="Hindi" selected>Hindi (हिन्दी)</option>
+                  <option value="English">English</option>
+                </select>
+              </div>
+              <button
+                id="clearInputBtn"
+                type="button"
+                class="panel-action-btn"
+                title="Clear source text"
+                disabled
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <div class="panel-body">
+              <textarea
+                id="sourceText"
+                class="text-input"
+                lang="hi"
+                placeholder="यहाँ हिंदी में लिखें..."
+                spellcheck="false"
+                aria-label="Source text to translate"
+              ></textarea>
+            </div>
+
+            <div class="panel-footer">
+              <span id="charCounter" class="char-counter">0 / 5,000</span>
+              <span class="shortcut-hint">Ctrl + Enter to translate</span>
+            </div>
+          </div>
+
+          <!-- Swap Button -->
+          <div class="swap-column">
+            <button
+              id="swapLanguagesBtn"
+              type="button"
+              class="swap-btn"
+              aria-label="Swap source and target languages"
+              title="Swap languages"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4"></path>
+                <path d="M3 6h18"></path>
+                <path d="m7 22-4-4 4-4"></path>
+                <path d="M21 18H3"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Right Panel: Translated Text -->
+          <div class="panel panel-output">
+            <div class="panel-header">
+              <div class="lang-select-wrap">
+                <label for="targetLanguageSelect" class="sr-only">Target Language</label>
+                <select id="targetLanguageSelect" class="lang-select" aria-label="Target language">
+                  <option value="English" selected>English</option>
+                  <option value="Hindi">Hindi (हिन्दी)</option>
+                </select>
+              </div>
+              <div class="panel-actions">
+                <button
+                  id="copyOutputBtn"
+                  type="button"
+                  class="panel-action-btn"
+                  title="Copy translation"
+                  disabled
+                >
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <svg class="icon-check hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span id="copyBtnLabel">Copy</span>
+                </button>
+                <button
+                  id="clearOutputBtn"
+                  type="button"
+                  class="panel-action-btn"
+                  title="Clear translation output"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                  </svg>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-body output-body">
+              <div
+                id="outputLoading"
+                class="output-loading hidden"
+                aria-live="polite"
+                aria-label="Translating"
+              >
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Translating with AI...</span>
+              </div>
+
+              <div
+                id="outputText"
+                class="text-output is-empty"
+                role="region"
+                aria-live="polite"
+                aria-label="Translated text"
+                tabindex="0"
+              >Your English translation will appear here.</div>
+            </div>
+
+            <div class="panel-footer">
+              <span id="outputCharCounter" class="char-counter">0 characters</span>
+              <span class="ai-badge">Powered by OpenAI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Bar -->
+        <div class="action-bar">
+          <button id="clearBothBtn" type="button" class="btn-secondary" disabled>
+            Clear Both
+          </button>
+
+          <button id="translateBtn" type="button" class="btn-primary" disabled>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6"></path>
+              <path d="m4 14 6-6 2-3"></path>
+              <path d="M2 5h12"></path>
+              <path d="M7 2h1"></path>
+              <path d="m22 22-5-10-5 10"></path>
+              <path d="M14 18h6"></path>
+            </svg>
+            <span id="translateBtnText">Translate</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Translation History Section -->
+      <section id="history-section" class="history-section" aria-label="Translation history">
+        <div class="history-header">
+          <div>
+            <h2 class="history-title">Recent Translations</h2>
+            <p class="history-subtitle">Saved locally in your browser. Click any item to restore it.</p>
+          </div>
+          <button id="clearHistoryBtn" type="button" class="btn-text hidden">
+            Clear History
+          </button>
+        </div>
+
+        <div id="historyEmpty" class="history-empty">
+          No translations yet. Your recent translations will appear here.
+        </div>
+
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>HindiTranslate AI</span>
+        <span>Built with Node.js, Express, and OpenAI</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/translator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

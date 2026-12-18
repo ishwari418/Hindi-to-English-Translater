@@ -1,0 +1,27 @@
+{
+  "name": "hindi-english-translator-backend",
+  "version": "1.0.0",
+  "description": "Node.js and Express backend for HindiTranslate AI powered by OpenAI",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "hindi",
+    "english",
+    "translator",
+    "openai",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.85.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
